@@ -9,12 +9,6 @@
           "data": {
             "pathName": "ToReef"
           }
-        },
-        {
-          "type": "path",
-          "data": {
-            "pathName": "AwayFromReef"
-          }
         }
       ]
     }
