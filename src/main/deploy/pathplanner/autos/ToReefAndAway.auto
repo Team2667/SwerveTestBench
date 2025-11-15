@@ -15,6 +15,12 @@
           "data": {
             "pathName": "AwayFromReef"
           }
+        },
+        {
+          "type": "parallel",
+          "data": {
+            "commands": []
+          }
         }
       ]
     }
