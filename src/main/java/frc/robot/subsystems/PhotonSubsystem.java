@@ -1,4 +1,4 @@
-package frc.robot.Utils;
+package frc.robot.subsystems;
 
 import java.util.List;
 import java.util.Optional;
@@ -13,8 +13,10 @@ import edu.wpi.first.apriltag.AprilTagFields;
 import edu.wpi.first.math.geometry.Pose2d;
 import edu.wpi.first.math.geometry.Rotation3d;
 import edu.wpi.first.math.geometry.Transform3d;
+import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
+import edu.wpi.first.wpilibj2.command.SubsystemBase;
 
-public class PhotonUtils2667 {
+public class PhotonSubsystem extends SubsystemBase{
     private AprilTagFieldLayout fieldLayout;
     private PhotonCamera camera;
     private Transform3d cameraToRobot;
@@ -22,7 +24,7 @@ public class PhotonUtils2667 {
     private static double distanceFromLeftY = .2;
     private static double distanceFromFloorZ = .56;
 
-    public PhotonUtils2667(PhotonCamera camera) { 
+    public PhotonSubsystem(PhotonCamera camera) { 
        fieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
        this.camera = camera;
        cameraToRobot = new Transform3d(distanceToFrontX, distanceFromLeftY, distanceFromFloorZ, new Rotation3d(0,0,0));
@@ -52,5 +54,11 @@ public class PhotonUtils2667 {
             }
         }
         return result;
-    }    
+    }
+
+    @Override
+    public void periodic() {
+        // TODO: Call robotPosFromAprilTags and write the position to Smart Dashboard.
+   
+    }
 }
