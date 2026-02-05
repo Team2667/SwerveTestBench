@@ -20,9 +20,10 @@ public class PhotonSubsystem extends SubsystemBase{
     private AprilTagFieldLayout fieldLayout;
     private PhotonCamera camera;
     private Transform3d cameraToRobot;
-    private static double distanceToFrontX = .3;
-    private static double distanceFromLeftY = .2;
-    private static double distanceFromFloorZ = .56;
+    private long loopCount = 0;
+    private static double distanceToFrontX = 0.132;
+    private static double distanceFromLeftY = -0.046;
+    private static double distanceFromFloorZ = 0.508;
 
     public PhotonSubsystem(PhotonCamera camera) { 
        fieldLayout = AprilTagFieldLayout.loadField(AprilTagFields.kDefaultField);
@@ -48,7 +49,8 @@ public class PhotonSubsystem extends SubsystemBase{
             for (int i = pipelineResults.size() - 1; i != 0; i--) {
                 var tempResult = pipelineResults.get(i);
                 if (tempResult.hasTargets() && 
-                    tempResult.getBestTarget().getPoseAmbiguity() > .2){
+                    tempResult.getBestTarget().getPoseAmbiguity() < .2 ){
+                    SmartDashboard.putNumber("Photon Pos Ambiguity", tempResult.getBestTarget().getPoseAmbiguity());
                     result = tempResult.getBestTarget();
                 }
             }
@@ -58,7 +60,14 @@ public class PhotonSubsystem extends SubsystemBase{
 
     @Override
     public void periodic() {
-        // TODO: Call robotPosFromAprilTags and write the position to Smart Dashboard.
-   
+        SmartDashboard.putString("PhotonSubsystem", "Periodic");
+        var posOpt = robotPosFromAprilTags();
+        posOpt.ifPresentOrElse(pos -> {
+            SmartDashboard.putNumber("April Tag X Position",pos.getX());
+            SmartDashboard.putNumber("April Tag Y Position",pos.getY());
+        }, () -> {
+            SmartDashboard.putNumber("April Tag X Position",-9999999.9);
+            SmartDashboard.putNumber("April Tag Y Position", -9999999.9);
+        });
     }
 }
